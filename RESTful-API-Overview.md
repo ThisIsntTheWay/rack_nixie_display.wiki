@@ -11,3 +11,4 @@ Display endpoint to set various stuff regarding the display.
 Various system endpoints.
 
 * [Get system temperature](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Temperature-GET): `GET /api/temperature`
+* [Get system info](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/System-GET): `GET /api/system`
