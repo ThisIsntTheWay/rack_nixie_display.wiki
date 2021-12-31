@@ -1,4 +1,3 @@
-# RRESTful API
 This page documents the various API endpoints available on the device.
 All POSTs must be done using `content-type` `application/json`.
 
