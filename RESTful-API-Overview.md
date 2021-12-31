@@ -1,0 +1,13 @@
+This page documents the various API endpoints available on the device.
+All POSTs must be done using `content-type` `application/json`.
+
+## Display endpoint
+Display endpoint to set various stuff regarding the display.
+
+* [Get display info](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-GET): `GET /api/display`
+* [Set display](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-POST): `POST /api/display`
+
+## System endpoint
+Various system endpoints.
+
+* [Get system temperature](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Temperature-GET): `GET /api/temperature`
