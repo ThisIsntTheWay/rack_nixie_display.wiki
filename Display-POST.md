@@ -109,6 +109,7 @@ To authenticate, supply an auth code using the `auth` URI-parameter, like so:
 *The authentication code must be an integer larger than `0` and must not exceed the 32 bit limit.*
 
 * Authentication is required **only** if an authentication code has been set.  
-  * This is not the case if the system has just booted, but it will be once an (ininital) authentication code has been set using the `auth` URI parameter.  
+  * This is not the case if the system has just booted, but it will be once an (ininital) authentication code has been defined using the `auth` URI parameter.  
+    * This code cannot be changed once set.
   * To clear the authentication code, the system must be rebooted again.
 * The intent of this authentication mechanism is not to offer "true" security, but rather to prevent scenarios where multiple devices might compete over control of the nixie display.  
