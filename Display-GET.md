@@ -1,4 +1,4 @@
-### Get Display
+## Get Display
 Gets information about the current displayController status
 
 **URL** : `/api/display/`  
