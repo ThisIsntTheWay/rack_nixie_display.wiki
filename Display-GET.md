@@ -47,5 +47,4 @@ Gets information about the current displayController status
 
 ## Notes
 
-`authRequired` is initially set to `false`.  
-Once an `auth` URI parameter gets passed to the same endpoint using HTTP/POST, then this value will be set to `true`.
+`authRequired` is initially set to `false` and indicates if POSTing to this endpoint requires the `auth` parameter.
