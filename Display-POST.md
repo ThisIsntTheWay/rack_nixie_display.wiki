@@ -1,4 +1,3 @@
-## Set Display
 Set data for the `displayController`.
 
 **URL** : `/api/display/`  
