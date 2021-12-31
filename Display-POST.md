@@ -31,11 +31,22 @@ Set data for the `displayController`.
 }
 ```
 
-## Parameters
+## Usage
+This endpoint only accepts `POST` requests using the `application/json` content header.  
+Failure to provide this header will result in a `404` status code.
+
+Not all parameters must be supplied when POSTing to the endpoint.  
+Only the parameters specified in your body will be changed, preserving others.
+
+*There is no way to "clear" settings as the system will either supplement them with fallback values or just ignore them otherwise.*
+
+### Parameters
+Below is a list of all parameters that can be presented in the request body:
+
 #### `tubes`
 Controls the IN-4 tubes.  
 
-Each tube is addressed as such:
+**Payload**
 ```json
 "tubes": {
   "<tubeIndex>": {
@@ -56,6 +67,8 @@ Each tube is addressed as such:
 
 #### `indicators`
 Controls the INS-1 tubes.  
+
+**Payload**  
 ```json
 "indicators": {
   "<indicatorIndex>": <state>
@@ -70,7 +83,9 @@ Controls the INS-1 tubes.
     * `false` > turn off
 
 #### `onboardLed`
-Controls the onboard LED next to the ESP32.
+Controls the onboard LED next to the ESP32.  
+
+**Payload**
 ```json
 "onboardLed": {
   "pwm": <int>,
@@ -93,7 +108,9 @@ Controls the onboard LED next to the ESP32.
     * Only applicable if `mode` is set to *blinking*.
 
 #### `leds`
-Controls the LEDs beneath the IN-4 tubes.
+Controls the LEDs beneath the IN-4 tubes.  
+
+**Payload**
 ```json
 "leds": <pwm>
 ```
