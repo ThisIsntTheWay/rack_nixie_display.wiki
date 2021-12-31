@@ -1,3 +1,6 @@
 # Welcome
 Hello and welcome to the wiki.  
-Please refer to the sidebar for now.
+[Get a quick glance over the REST API here.](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/RESTful-API-Overview)  
+
+Alternatively, you are welcome to check out the sidebar.
+
