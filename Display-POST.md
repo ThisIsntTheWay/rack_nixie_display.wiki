@@ -4,7 +4,7 @@ Set data for the `displayController`.
 
 **URL** : `/api/display/`  
 **Method** : `POST`  
-**Auth required** : CONDITIONAL (*see note*)
+**Auth required** : CONDITIONAL (*see "Authentication"*)
 
 ## Example Body
 
@@ -12,7 +12,7 @@ Set data for the `displayController`.
 {
   "indicators": {
     "1": true,
-    "2": true
+    "2": false
   },
   "tubes": {
     "1": {
@@ -21,14 +21,6 @@ Set data for the `displayController`.
     },
     "2": {
       "val": 1,
-      "pwm": 255
-    },
-    "3": {
-      "val": 5,
-      "pwm": 255
-    },
-    "4": {
-      "val": 5,
       "pwm": 255
     }
   },
@@ -42,13 +34,81 @@ Set data for the `displayController`.
 ```
 
 ## Parameters
-This endpoint supports authentication:  
+#### `tubes`
+Controls the IN-4 tubes.  
+
+Each tube is addressed as such:
+```json
+"tubes": {
+  "<tubeIndex>": {
+    "val": <int>,
+    "pwm": <int>
+  }
+}
+```
+* `tubeindex`(`int`)
+  * Which tube to address (left to right).
+    * Must be between `1` and `4`.
+* `val`(`int`)
+  * The number to display on the tube.
+    * If this number exceeds `9`, the tube will be turned off instead.`.
+* `pwm` (`int`)
+  * Brightness of the tube.
+    * Must be an 8-bit number whereas `255` is the maximum.
+
+#### `indicators`
+Controls the INS-1 tubes.  
+```json
+"indicators": {
+  "<indicatorIndex>": <state>
+}
+```
+* `indicatorIndex` (`int`)
+  * Which indicator tube to address (left to right).
+    * Must be between `1` and `2`.
+* `state` (`bool`)
+  * If the indicator should light up or not.
+    * `true` > turn on
+    * `false` > turn off
+
+#### `onboardLed`
+Controls the onboard LED next to the ESP32.
+```json
+"onboardLed": {
+  "pwm": <int>,
+  "mode": <int>,
+  "blinkAmount": <int>
+}
+```
+* `pwm` (`int`)
+  * Brightness of the LED.
+    * Must be an 8-bit number whereas `255` is the maximum.
+* `mode` (`int`)
+  * What mode the LED should light up as.
+    * `0` > Steady light
+    * `1` > Pulsate
+    * `2` > Blinking `blinkAmount`
+  * If `mode` is neither of these values, it will default to mode `0`.
+* `blinkAmount` (`int`)
+  * Amount of times the LED should blink.
+    * Must be between `1` and `8`.
+    * Only applicable if `mode` is set to *blinking*.
+
+#### `leds`
+Controls the LEDs beneath the IN-4 tubes.
+```json
+"leds": <pwm>
+```
+* `pwm` (`int`)
+  * Brightness of the LEDs.
+    * Must be an 8-bit number whereas `255` is the maximum.
+
+## Authentication
+This endpoint has a conditional authentication mechanism:  
 To authenticate, supply an auth code using the `auth` URI-parameter, like so:  
 `http://.../api/endpoint?auth=<authcode>`
 
 *The authentication code must be an integer larger than `0` and must not exceed the 32 bit limit.*
-
-## Notes
 
 * Authentication is required **only** if an authentication code has been set.  
   * This is not the case if the system has just booted, but it will be once an (ininital) authentication code has been set using the `auth` URI parameter.  
