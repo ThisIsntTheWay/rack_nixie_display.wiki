@@ -33,12 +33,12 @@ Set data for the `displayController`.
 
 ## Usage
 This endpoint only accepts `POST` requests using the `application/json` content header.  
-Failure to provide this header will result in a `404` status code.
+Failure to provide this header will result in a `404` response.
 
 Not all parameters must be supplied when POSTing to the endpoint.  
-Only the parameters specified in your body will be changed, preserving others.
+Only the parameters specified in your body will be changed.
 
-*There is no way to "clear" settings as the system will either supplement them with fallback values or just ignore them otherwise.*
+*There is no way to "clear" settings as the system will either supplement them with fallback values or just ignore them altogether.*
 
 ### Parameters
 Below is a list of all parameters that can be presented in the request body:
@@ -123,10 +123,10 @@ This endpoint has a conditional authentication mechanism:
 To authenticate, supply an auth code using the `auth` URI-parameter, like so:  
 `http://.../api/endpoint?auth=<authcode>`
 
-*The authentication code must be an integer larger than `0` and must not exceed the 32 bit limit.*
+*The authentication code must be an integer larger than `0` and may not exceed the 32 bit limit.*
 
-* Authentication is required **only** if an authentication code has been set.  
-  * This is not the case if the system has just booted, but it will be once an (ininital) authentication code has been defined using the `auth` URI parameter.  
+* Authentication is only required **if** an authentication code has been set.  
+  * This is not the case if the system has just booted, but it will be once an (initial) authentication code has been defined using the `auth` URI parameter.  
     * This code cannot be changed once set.
   * To clear the authentication code, the system must be rebooted again.
 * The intent of this authentication mechanism is not to offer "true" security, but rather to prevent scenarios where multiple
@@ -135,5 +135,5 @@ To authenticate, supply an auth code using the `auth` URI-parameter, like so:
 Invalid authentication attempts will be met by a `403` response and an appropriate error message.
 
 ## Error handling
-The whole reuqest body gets validated once received by the system.  
+The whole request body gets validated once received by the system.  
 If a parameter or value violates the authentication set as dictated by the system, the whole request gets discarded and will instead return a `400` response.
