@@ -97,7 +97,7 @@ Controls the onboard LED next to the ESP32.
   * Brightness of the LED.
     * Must be an 8-bit number whereas `255` is the maximum.
 * `mode` (`int`)
-  * What mode the LED should light up as.
+  * Behavior of the LED.
     * `0` > Steady light
     * `1` > Pulsate
     * `2` > Blinking
@@ -105,7 +105,7 @@ Controls the onboard LED next to the ESP32.
 * `blinkAmount` (`int`)
   * Amount of times the LED should blink.
     * Must be between `1` and `8`.
-    * Only applicable if `mode` is set to *blinking* (2).
+    * Only applicable if `mode` is set to `2` (blinking).
 
 #### `leds`
 Controls the LEDs beneath the IN-4 tubes.  
