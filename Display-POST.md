@@ -129,8 +129,7 @@ To authenticate, supply an auth code using the `auth` URI-parameter, like so:
   * This is not the case if the system has just booted, but it will be once an (initial) authentication code has been defined using the `auth` URI parameter.  
     * This code cannot be changed once set.
   * To clear the authentication code, the system must be rebooted again.
-* The intent of this authentication mechanism is not to offer "true" security, but rather to prevent scenarios where multiple
-*  devices might compete over control of the nixie display.  
+* The intent of this authentication mechanism is not to offer "true" security, but rather to prevent scenarios where multiple devices might compete over control of the nixie display.  
 
 Invalid authentication attempts will be met by a `403` response and an appropriate error message.
 
