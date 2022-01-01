@@ -25,6 +25,6 @@ Gets various information about the system.
 * `buildTime` is dictated by `__TIME__` and `__DATE__`.
 * `uptime` is calculated based on the unix epoch difference between now and the time the system booted.  
   As such, the time is in **seconds**.
-* Time data is only available if the filesystem was successfully mounted, as it cointains configuration data for the NTP client.  
+* Time data is only available if the filesystem was successfully mounted, as it contains configuration data for the NTP client.  
 If mounting failed, then everything after `buildtime` will be replaced by a warning message instead.  
 The corresponding JSON key is `warn`.
