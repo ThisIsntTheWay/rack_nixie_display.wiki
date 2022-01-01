@@ -100,12 +100,12 @@ Controls the onboard LED next to the ESP32.
   * What mode the LED should light up as.
     * `0` > Steady light
     * `1` > Pulsate
-    * `2` > Blinking `blinkAmount`
+    * `2` > Blinking
   * If `mode` is neither of these values, it will default to mode `0`.
 * `blinkAmount` (`int`)
   * Amount of times the LED should blink.
     * Must be between `1` and `8`.
-    * Only applicable if `mode` is set to *blinking*.
+    * Only applicable if `mode` is set to *blinking* (2).
 
 #### `leds`
 Controls the LEDs beneath the IN-4 tubes.  
