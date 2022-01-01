@@ -1,5 +1,4 @@
-## Get Display
-Gets information about the current displayController status
+Gets information about the current `displayController` status.
 
 **URL** : `/api/display/`  
 **Method** : `GET`  
