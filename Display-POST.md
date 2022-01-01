@@ -129,7 +129,9 @@ To authenticate, supply an auth code using the `auth` URI-parameter, like so:
   * This is not the case if the system has just booted, but it will be once an (initial) authentication code has been defined using the `auth` URI parameter.  
     * This code cannot be changed once set.
   * To clear the authentication code, the system must be rebooted again.
-* The intent of this authentication mechanism is not to offer "true" security, but rather to prevent scenarios where multiple devices might compete over control of the nixie display.  
+  * To see whether authentication is required or not, perform a [`GET` on `/api/display`](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-GET), checking for the value of the `authRequired` parameter.
+
+:information_source: The intent of this auth mechanism is not to offer "true" security, but rather to prevent multiple devices from accessing the display simultaneously.
 
 Invalid authentication attempts will be met by a `403` response and an appropriate error message.
 
