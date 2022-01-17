@@ -123,17 +123,17 @@ This endpoint has a conditional authentication mechanism:
 To authenticate, supply an auth code using the `auth` URI-parameter, like so:  
 `http://.../api/endpoint?auth=<authcode>`
 
-*The authentication code must be an integer larger than `0` and may not exceed the 32 bit limit.*
+*The authentication code must be a number larger than `0` and may not exceed the 32 bit integer limit.*
 
 * Authentication is only required **if** an authentication code has been set.  
-  * This is not the case if the system has just booted, but it will be once an (initial) authentication code has been defined using the `auth` URI parameter.  
-    * This code cannot be changed once set.
+  * Initially, meaning at system boot, no code will be set.
+  * The **first** call with the `auth` URI parameter, successful or not, will set an *immutable* authentication code.
   * To clear the authentication code, the system must be rebooted again.
-  * To see whether authentication is required or not, perform a [`GET` on `/api/display`](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-GET), checking for the value of the `authRequired` parameter.
+  * To see whether authentication is required or not, perform a [`GET` on `/api/display`](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-GET), checking for the value of the `authRequired` property.
 
 :information_source: The intent of this auth mechanism is not to offer "true" security, but rather to prevent multiple devices from accessing the display simultaneously.
 
-Invalid authentication attempts will be met by a `403` response and an appropriate error message.
+Invalid authentication attempts will return a `403` response.
 
 ## Error handling
 The whole request body gets validated once received by the system.  
