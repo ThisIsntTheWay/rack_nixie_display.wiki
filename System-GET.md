@@ -28,3 +28,4 @@ Gets various information about the system.
 * Time data is only available if the filesystem was successfully mounted, as it contains configuration data for the NTP client.  
 If mounting failed, then everything after `buildtime` will be replaced by a warning message instead.  
 The corresponding JSON key is `warn`.
+  * This is subject to change.
