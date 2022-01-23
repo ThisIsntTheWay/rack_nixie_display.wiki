@@ -10,8 +10,7 @@ Get network configuration.
 {
   "deviceIP": "192.168.5.118/24",
   "gateway": "192.168.5.1",
-  "dns1": "192.168.5.20",
-  "dns2": "0.0.0.0",
+  "dns": "192.168.5.20"
   "mac": "24:62:AB:FF:FF:FF"
 }
 ```
@@ -30,9 +29,6 @@ Current gateway IP Address of the device.
 
 #### `dns1`
 Current primary DNS servers of the device.
-
-#### `dns2`
-Current secondary DNS server of the device.
 
 #### `mac`
 Current MAC address of the device.
