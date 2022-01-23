@@ -76,7 +76,7 @@ Controls the INS-1 tubes.
 ```
 * `indicatorIndex` (`int`)
   * Which indicator tube to address (left to right).
-    * Must be between `1` and `2`.
+    * Must be either `1` or `2`.
 * `state` (`bool`)
   * If the indicator should light up or not.
     * `true` > turn on
@@ -99,8 +99,9 @@ Controls the onboard LED next to the ESP32.
 * `mode` (`int`)
   * Behavior of the LED.
     * `0` > Steady light
-    * `1` > Pulsate
-    * `2` > Blinking
+    * `1` > Blinking (Off -> On)
+    * `2` > Blinking (On -> Off)
+    * `3` > Pulsate
   * If `mode` is neither of these values, it will default to mode `0`.
 * `blinkAmount` (`int`)
   * Amount of times the LED should blink.
