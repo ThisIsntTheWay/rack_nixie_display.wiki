@@ -21,7 +21,7 @@ Failure to provide this header will result in a `404` response.
 Not all parameters must be supplied when POSTing to the endpoint.  
 Only the parameters specified in your body will be changed.
 
-**Notes**  
+### Notes  
 * Both `SSID` and `PSK` must be supplied if you wish to change **either** of those.  
   * Only supplying *one* of these parameters will result in an error.
 * Changes POSTed to this endpoint will **not** result in an automatic reboot.  
