@@ -8,6 +8,7 @@ Get network configuration.
 
 ```json
 {
+  "dhcp": true,
   "deviceIP": "192.168.5.118/24",
   "gateway": "192.168.5.1",
   "dns": "192.168.5.20"
@@ -19,6 +20,9 @@ Get network configuration.
 This endpoint only returns IPv4 information.
 
 ### Parameters
+
+#### `deviceIP`
+If the device is currently using a DHCP config.
 
 #### `deviceIP`
 Current IP-Adress of the device.  
