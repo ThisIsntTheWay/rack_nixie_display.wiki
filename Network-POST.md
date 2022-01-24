@@ -8,9 +8,15 @@ Set network configuration.
 
 ```json
 {
-  "ssid": "my ssid",
-  "psk": "my psk",
-  "isAP": false
+	"ssid": "my ssid",
+	"psk": "my psk",
+	"isAP": false,
+	"ipConfig": {
+		"deviceIP": "192.168.1.195",
+		"netmask": "255.255.255.0",
+		"gateway": "192.168.1.1",
+		"dns": "192.168.1.1"
+	}
 }
 ```
 
@@ -56,7 +62,49 @@ This is only checked at boot.
   * The ESP32 wll start as an Access Point.
 * `false`
   * The ESP32 will attempt to connect to a network using saved SSID and PSK data.
-    * These parameters can be 
+
+
+#### `ipConfig`
+Changes the IPv4 configuration of the device.  
+Not all parameters must be specified.  
+
+Successful changes are only applied at boot time.
+
+**Payload**  
+```json
+{
+    "ipConfig": {
+		"useDHCP": <bool>,
+		"deviceIP": <string>,
+		"netmask": <string>,
+		"gateway": <string>,
+		"dns": <string>
+	}
+}
+```
+* `useDHCP` (`bool`) *[Optional]*
+  * `true`
+    * Disregard static IP configuration.
+  * `false`
+    * Use (existing) static IP configuration.
+  * Defaults to `true` if the `ipConfig` object is passed in the request.
+* `deviceIP` (`string`)
+  * Local IP of the device.
+* `netmask` (`string`)
+  * Network mask of the device.
+    * Do not use a CIDR notation.
+* `gateway` (`string`)
+  * IP-Address of the gateway.
+* `dns` (`string`)
+  * IP-Address of the primary DNS server.
+
+##### Notes
+Changes are persistent and stored in a JSON file on the device. 
+
+Instructing the device to use DHCP will **not** clear existing static IP configuration;  
+Instead, the ESP will just ignore it.  
+
+*This behavior is subject to change.*
 
 ## Error handling
 The whole request body gets validated once received by the system.  
