@@ -29,7 +29,7 @@ Nixie tubes are susceptible to something known as "[cathode poisoning](http://ww
 In short, lit filaments emit small amounts of particles which can deposit on inactive filaments.  
 Unsupervised, this will slowly build up a resistive coating that will eventually impair illumination power of a filament.  
 
-This coating can be mitigated or out right prevented by occasionally illuminating all the filaments in a tube.  
+This coating can be mitigated or out right prevented by regularly, individually illuminating all the filaments in a tube.  
 *Not every filament in a nixie tube is prone to poisoning equally.*
 
 :warning: The display has **no** built in cathode detox routine.  
