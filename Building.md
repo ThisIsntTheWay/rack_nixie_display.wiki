@@ -20,3 +20,7 @@ The internal flash must first be partitioned accordingly, otherwise I/O operatio
 Compiling doesn't require much effort, just hit 'Build' and then upload the resulting `.bin` file to the MCU. 
 PlatformIO will automatically download all libraries (and their dependencies) if not found.   
 To program an ESP, its `BOOT` pin (GPIO0) must be pulled to ground **during** startup.
+
+## Uploading
+If uploading code to the ESP32 whilst it's already mounted on the board, the following pins may be used:  
+![](https://i.imgur.com/pbJ4EKv.png)
