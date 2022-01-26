@@ -24,7 +24,17 @@ A WiFi network can be defined using the [`/api/network`](https://github.com/This
 #### Fallback
 If the device fails to connect to  a saved network, it will start an Access Point instead.
 
-## Tube handling
+## Factory reset
+The display has a factory reset feature, only possible by physical interaction.  
+A reset can be achieved by holding the INTERACT button for at least 5 seconds.  
+
+A factory reset has the following consequences:  
+* Clearing existing network configuration.
+  * Any saved WiFi network.
+  * Any static IP configuration.
+* Clearing the EEPROM.
+
+## Note about Nixies
 Nixie tubes are susceptible to something known as "[cathode poisoning](http://www.tube-tester.com/sites/nixie/different/cathode%20poisoning/cathode-poisoning.htm)".  
 In short, lit filaments emit small amounts of particles which can deposit on inactive filaments.  
 Unsupervised, this will slowly build up a resistive coating that will eventually impair illumination power of a filament.  
