@@ -2,7 +2,7 @@ Set data for the `displayController`.
 
 **URL** : `/api/display/`  
 **Method** : `POST`  
-**Auth required** : CONDITIONAL (*see "Authentication"*)
+**Auth required** : CONDITIONAL (*see "[Authentication](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Display-POST#authentication)"*)
 
 ## Example Body
 
