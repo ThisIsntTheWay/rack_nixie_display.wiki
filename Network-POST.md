@@ -2,7 +2,7 @@ Set network configuration.
 
 **URL** : `/api/network/`  
 **Method** : `POST`  
-**Auth required** : NO *(subject to change)*
+**Auth required** : YES *(v1.1+)*
 
 ## Example Body
 
@@ -104,8 +104,19 @@ Changes are persistent and stored in a JSON file on the device.
 Instructing the device to use DHCP will **not** clear existing static IP configuration;  
 Instead, the ESP will just ignore it.  
 
-*This behavior is subject to change.*
+*This behavior is subject to change.*  
+
+## Authentication
+This endpoint requires authentication in order to be used.  
+To authenticate, supply the following header:  
+`"Authorization": "<code>"`  
+
+The authentication code can be obtained using [`/api/auth`](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Auth-GET). 
+
+*Only applicable to version 1.1+*.
 
 ## Error handling
 The whole request body gets validated once received by the system.  
-If a parameter or value violates the authentication set as dictated by the system, the whole request gets discarded and will instead return a `400` response.
+If a parameter or value violates the authentication set as dictated by the system, the whole request gets discarded and will instead return a `400` response.  
+
+Bad authentication attempts will result in a `403` response.
