@@ -6,4 +6,4 @@ Hello and welcome to the wiki.
 To learn how to compile this project, please check [here](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Building).
 
 ## Handling
-A quick guide on how to use this display is provided [here](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Usage).
+A quick guide on how to use the display is provided [here](https://github.com/ThisIsntTheWay/rack_nixie_display/wiki/Usage).
