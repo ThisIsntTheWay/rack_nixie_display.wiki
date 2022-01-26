@@ -15,9 +15,9 @@ Gets the current authentication code.
 `abcdefghijkl`
 
 ## Usage
-API endpoints requiring this authentication code expect the `Authentication` header to be present.  
+API endpoints requiring this authentication code expect the `Authorization` header to be present.  
 Syntax is as follows:
-`"Authentication": "<code>"`
+`"Authorization": "<code>"`
 
 ## Notes
 This endpoint can only be accessed **once**.  
