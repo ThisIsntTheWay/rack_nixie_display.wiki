@@ -47,3 +47,12 @@ Gets information about the current `displayController` status.
 ## Notes
 
 `authRequired` is initially set to `false` and indicates if POSTing to this endpoint requires the `auth` parameter.
+
+## Addendum
+Starting with version 1.1, this endpoint now also allows to only access specific data:  
+* `/api/display/tubes`
+  * Only return the `tubes` property.  
+* `/api/display/indicators`
+  * Only return the `indicators` property.
+* `/api/display/leds`
+  * Only return the LED properties (`leds`, `onboardLed`).
