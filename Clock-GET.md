@@ -1,3 +1,4 @@
+*Implemented in version 1.2.*
 Toggles native clock mode.
 
 **URL** : `/api/clock/`  
