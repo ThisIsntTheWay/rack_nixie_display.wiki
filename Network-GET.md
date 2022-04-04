@@ -21,8 +21,8 @@ This endpoint only returns IPv4 information.
 
 ### Parameters
 
-#### `deviceIP`
-If the device is currently using a DHCP config.
+#### `dhcp`
+If the device is currently set to use DHCP.  
 
 #### `deviceIP`
 Current IP-Adress of the device.  
