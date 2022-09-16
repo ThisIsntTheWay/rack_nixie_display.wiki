@@ -104,8 +104,6 @@ Changes are persistent and stored in a JSON file on the device.
 Instructing the device to use DHCP will **not** clear existing static IP configuration;  
 Instead, the ESP will just ignore it.  
 
-*This behavior is subject to change.*  
-
 ## Authentication
 This endpoint requires authentication in order to be used.  
 To authenticate, supply the following header:  
